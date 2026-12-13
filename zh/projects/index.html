@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目 | Mingze Shi 石明泽</title>
+  <meta name="description" content="石明泽，大连海事大学计算机科学与技术专业本科生，研究机器人视觉、水下目标检测和生成式世界模型。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" hreflang="en" href="../../projects/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/index.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../site.js"></script>
+</head>
+<body class="page-projects">
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="wrap head-inner">
+    <a class="brand" href="../../zh/index.html">Mingze Shi <span lang="zh-CN">石明泽</span></a>
+    <nav aria-label="主导航"><a href="../../zh/index.html">首页</a><a href="../../zh/projects/index.html" aria-current="page">项目</a><a href="../../zh/cv/index.html">简历</a><a href="../../zh/moments/index.html">生活瞬间</a><a href="../../zh/contact/index.html">联系</a>
+    </nav>
+    <a class="lang" lang="en" hreflang="en" href="../../projects/index.html">English</a>
+    </div></header>
+  <main id="main" class="wrap"><div class="headline"><p class="overline">研究与工程</p><h1>项目</h1></div><div class="jump-list"><a href="#dwb-detr">DWB-DETR</a><a href="#helios">长视频生成</a><a href="#sonar">DSB-Net</a><a href="#navigation">激光雷达导航</a><a href="#fpga">FPGA 边缘检测</a><a href="#driver">慧驾护航</a></div><section class="part" id="dwb-detr" aria-labelledby="dwb-detr-name">
+    <div class="part-title"><p class="overline">01</p><h2 id="dwb-detr-name">DWB-DETR</h2></div>
+    <div class="part-body"><article class="story"><h3>退化水下图像中的小目标检测</h3><p class="role">第一作者 · 2026 年 1 月至今</p>
+      <p>在浑浊水域，小目标的边缘容易与背景混在一起。我设计了 DWB-DETR，让检测器根据图像各区域的退化程度，判断局部细节是否可靠。</p><p>DAWCA 通过 Haar 小波分解提取高、低频特征，再根据局部退化程度自适应融合。B-DAWCA 将空间查询作为先验，将融合特征作为观测，通过贝叶斯更新修正目标查询并估计定位不确定性。</p><p>我提出核心方法，主导实验设计与论文撰写。稿件正在《The Visual Computer》大修。下方的 DWB-Modules 仓库公开了 DWB-Net 的部分小波特征模块。</p>
+      <a class="details" href="https://github.com/Mingze-Shi/DWB-Modules" target="_blank" rel="noopener noreferrer">查看 DWB-Modules 源码</a></article></div></section><section class="part" id="helios" aria-labelledby="helios-name">
+    <div class="part-title"><p class="overline">02</p><h2 id="helios-name">长视频生成</h2></div>
+    <div class="part-body"><article class="story"><h3>驾驶场景长视频中的语义漂移</h3><p class="role">暑期访问学生 · 2026 年 7 月至 8 月</p>
+      <p>暑期访问西湖大学期间，我在于开丞老师的 AutoLab 基于 nuScenes 独立复现了 Helios 视频生成流程，并将生成的驾驶场景整理为约 1,000 个训练样本。</p><p>我复核了 HeliosBench 的视频质量和长时序漂移指标，对照 Wan2.1 与 Self-Forcing 公布的结果，整理语义漂移案例，并绘图解释 Helios 如何注入历史帧、抑制漂移和进行多尺度采样。</p><p>我还协助课题组撰写长视频生成调研报告，整理扩散 Transformer、自回归扩散和分布匹配蒸馏（DMD）加速方案。</p>
+      </article></div></section><section class="part" id="sonar" aria-labelledby="sonar-name">
+    <div class="part-title"><p class="overline">03</p><h2 id="sonar-name">DSB-Net</h2></div>
+    <div class="part-body"><article class="story"><h3>声呐目标检测与可视化平台</h3><p class="role">项目负责人 · iCAN AI 挑战赛 · 2025 年 12 月</p>
+      <p>我在 UATD、UFSD 两个数据集上评测 DSB-Net，观察动态稀疏注意力和多轮贝叶斯后验融合对召回率与冗余检测框的影响。</p><p>我独立开发了平台的前后端。后端负责模型加载与推理，前端支持上传声呐图像、调整置信度与 IoU 阈值，并直接查看检测框。项目获得 iCAN AI 挑战赛国家三等奖。</p>
+      </article></div></section><section class="part" id="navigation" aria-labelledby="navigation-name">
+    <div class="part-title"><p class="overline">04</p><h2 id="navigation-name">激光雷达导航</h2></div>
+    <div class="part-body"><article class="story"><h3>基于 ROSLander 的赛场建图与导航</h3><p class="role">SLAM 代码开发 · 2026 年 7 月</p>
+      <p>我在 ROSLander 上编写和调试 SLAM 集成代码，利用二维激光雷达扫描数据构建赛场栅格地图。</p><p>机器人通过 AMCL 在地图上估计自身位姿，再结合 TEB 局部路径规划前往下一个航点。团队获得中国机器人及人工智能大赛挑战赛国家二等奖。</p>
+      </article></div></section><section class="part" id="fpga" aria-labelledby="fpga-name">
+    <div class="part-title"><p class="overline">05</p><h2 id="fpga-name">FPGA 边缘检测</h2></div>
+    <div class="part-body"><article class="story"><h3>FPGA 流式边缘检测与历史帧回放</h3><p class="role">Ti60F225 · FPGA · INT8 CNN</p>
+      <p>系统以 Ti60F225 为平台，将 MIPI 摄像头、DDR3 帧缓存与 HDMI 输出串联起来。用户可以调节边缘阈值，分屏对比画面，或把检测到的轮廓叠加在彩色原图上。</p><p>HDMI 显示时序配置为 1920 × 1080、60 Hz，支持画面冻结、最近 60 帧回放和左右延时对比。轻量 CNN 使用 965 个参数和 INT8 量化，输入 32 × 32 灰度图，识别四类指定图案。</p>
+      <a class="details" href="https://github.com/Mingze-Shi/fpga-realtime-edge-detection" target="_blank" rel="noopener noreferrer">查看 FPGA 工程</a></article></div></section><section class="part" id="driver" aria-labelledby="driver-name">
+    <div class="part-title"><p class="overline">06</p><h2 id="driver-name">慧驾护航</h2></div>
+    <div class="part-body"><article class="story"><h3>在 MC-DDB 上评测驾驶行为检测模型</h3><p class="role">模型评测 · 挑战杯 · 2026 年</p>
+      <p>在“慧驾护航”项目中，我参与 DMS-DETR 模型调试，在 MC-DDB 数据集上重点评测闭眼、打哈欠、使用手机三类驾驶行为的检测效果。</p><p>项目获得“挑战杯”辽宁省大学生创业计划竞赛省级一等奖。</p>
+      </article></div></section><section class="contact-block">
+    <p class="overline">学术联系</p>
+    <h2>机器人视觉与水下感知</h2>
+    <p>欢迎就目标检测、机器人导航和视频生成相关的研究与我交流。</p>
+    <a href="mailto:shimingze666@gmail.com">shimingze666@gmail.com</a></section></main>
+  <div class="photo-strip" aria-label="生活瞬间"><a class="photo ph-clock" data-index="1" href="../../assets/clock.webp" aria-label="查看照片 · 老文科楼钟楼（墨大钟楼） · 墨尔本大学 · Parkville 主校区">
+      <img src="../../assets/clock-sm.webp" alt="在墨尔本大学 Parkville 主校区仰望老文科楼钟楼" loading="lazy" decoding="async"></a><a class="photo ph-station" data-index="2" href="../../assets/station.webp" aria-label="查看照片 · 弗林德斯街车站 · 澳大利亚 · 墨尔本">
+      <img src="../../assets/station-sm.webp" alt="墨尔本弗林德斯街车站对面的石明泽" loading="lazy" decoding="async"></a><a class="photo ph-harbour" data-index="4" href="../../assets/harbour.webp" aria-label="查看照片 · 维多利亚港 · 中国 · 香港">
+      <img src="../../assets/harbour-sm.webp" alt="傍晚乘渡轮穿过维多利亚港" loading="lazy" decoding="async"></a><a class="photo ph-evening" data-index="5" href="../../assets/evening.webp" aria-label="查看照片 · N 首尔塔（南山塔） · 韩国 · 首尔">
+      <img src="../../assets/evening-sm.webp" alt="从南山的 N 首尔塔俯瞰首尔夜景" loading="lazy" decoding="async"></a></div>
+  <footer><div class="wrap foot-inner">
+    <div class="author"><img src="../../assets/portrait.webp" alt="" width="72" height="72" loading="lazy">
+    <div><p class="byline">Mingze Shi <span lang="zh-CN">石明泽</span></p><p>大连海事大学 · 计算机科学与技术</p></div></div>
+    <div class="foot-links"><a href="mailto:shimingze666@gmail.com">邮箱</a><a href="https://github.com/Mingze-Shi" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../../zh/cv/index.html">简历</a></div>
+    </div></footer>
+  <dialog id="viewer" aria-label="照片浏览">
+    <div class="photo-tools"><button type="button" data-act="prev" aria-label="上一张">&#8249;</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-act="next" aria-label="下一张">&#8250;</button>
+    <button type="button" data-act="close" aria-label="关闭" autofocus>×</button></div>
+    <img alt=""></dialog>
+    <script type="application/json" id="photo-list">[["../../assets/sydney.webp","悉尼港\n澳大利亚 · 悉尼","悉尼歌剧院与海港大桥前的石明泽"],["../../assets/clock.webp","老文科楼钟楼（墨大钟楼）\n墨尔本大学 · Parkville 主校区","在墨尔本大学 Parkville 主校区仰望老文科楼钟楼"],["../../assets/station.webp","弗林德斯街车站\n澳大利亚 · 墨尔本","墨尔本弗林德斯街车站对面的石明泽"],["../../assets/lawn.webp","维多利亚州立图书馆\n澳大利亚 · 墨尔本","坐在墨尔本维多利亚州立图书馆前的草坪上"],["../../assets/harbour.webp","维多利亚港\n中国 · 香港","傍晚乘渡轮穿过维多利亚港"],["../../assets/evening.webp","N 首尔塔（南山塔）\n韩国 · 首尔","从南山的 N 首尔塔俯瞰首尔夜景"],["../../assets/usj.webp","大阪环球影城（USJ）\n日本 · 大阪","在日本大阪环球影城的地球仪前，双手竖起大拇指"],["../../assets/saigon.webp","第一郡\n越南 · 胡志明市（旧称西贡）","在越南胡志明市第一郡街头俯瞰繁忙路口的自拍"],["../../assets/white-house.webp","白宫\n美国 · 华盛顿特区","小时候在美国华盛顿白宫前的留影"],["../../assets/harvard.webp","哈佛大学\n美国 · 马萨诸塞州剑桥市","小时候在哈佛大学约翰·哈佛雕像旁的留影"]]</script>
+</body>
+</html>
