@@ -47,7 +47,7 @@
   const figure = document.querySelector('#figure-viewer');
   if (figure && figure.showModal) {
     const image = figure.querySelector('img');
-    document.querySelectorAll('.diagram').forEach(link => {
+    document.querySelectorAll('.diagram, .avatar').forEach(link => {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button !== 0) return;
         event.preventDefault();

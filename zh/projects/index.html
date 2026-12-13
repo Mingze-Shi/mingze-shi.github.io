@@ -20,12 +20,12 @@
     </nav>
     <a class="lang" lang="en" hreflang="en" href="../../projects/index.html">English</a>
     </div></header>
-  <main id="main" class="wrap"><div class="headline"><p class="overline">研究与工程</p><h1>项目</h1></div><div class="jump-list"><a href="#dwb-detr">DWB-DETR</a><a href="#helios">长视频生成</a><a href="#sonar">DSB-Net</a><a href="#navigation">激光雷达导航</a><a href="#fpga">FPGA 边缘检测</a><a href="#driver">慧驾护航</a></div><section class="part" id="dwb-detr" aria-labelledby="dwb-detr-name">
+  <main id="main" class="wrap"><div class="headline"><p class="overline">研究与工程</p><h1>项目</h1></div><div class="jump-list"><a href="#dwb-detr">DWB-DETR</a><a href="#helios">数据集制作</a><a href="#sonar">DSB-Net</a><a href="#navigation">激光雷达导航</a><a href="#fpga">FPGA 边缘检测</a><a href="#driver">慧驾护航</a></div><section class="part" id="dwb-detr" aria-labelledby="dwb-detr-name">
     <div class="part-title"><p class="overline">01</p><h2 id="dwb-detr-name">DWB-DETR</h2></div>
     <div class="part-body"><article class="story"><h3>退化水下图像中的小目标检测</h3><p class="role">第一作者 · 2026 年 1 月至今</p>
       <p>在浑浊水域，小目标的边缘容易与背景混在一起。我设计了 DWB-DETR，让检测器根据图像各区域的退化程度，判断局部细节是否可靠。</p><p>DAWCA 通过 Haar 小波分解提取高、低频特征，再根据局部退化程度自适应融合。B-DAWCA 将空间查询作为先验，将融合特征作为观测，通过贝叶斯更新修正目标查询并估计定位不确定性。</p><p>我提出核心方法，主导实验设计与论文撰写。稿件正在《The Visual Computer》大修。下方的 DWB-Modules 仓库公开了 DWB-Net 的部分小波特征模块。</p>
       <a class="details" href="https://github.com/Mingze-Shi/DWB-Modules" target="_blank" rel="noopener noreferrer">查看 DWB-Modules 源码</a></article></div></section><section class="part" id="helios" aria-labelledby="helios-name">
-    <div class="part-title"><p class="overline">02</p><h2 id="helios-name">长视频生成</h2></div>
+    <div class="part-title"><p class="overline">02</p><h2 id="helios-name">数据集制作</h2></div>
     <div class="part-body"><article class="story"><h3>驾驶场景长视频中的语义漂移</h3><p class="role">暑期访问学生 · 2026 年 7 月至 8 月</p>
       <p>暑期访问西湖大学期间，我在于开丞老师的 AutoLab 基于 nuScenes 独立复现了 Helios 视频生成流程，并将生成的驾驶场景整理为约 1,000 个训练样本。</p><p>我复核了 HeliosBench 的视频质量和长时序漂移指标，对照 Wan2.1 与 Self-Forcing 公布的结果，整理语义漂移案例，并绘图解释 Helios 如何注入历史帧、抑制漂移和进行多尺度采样。</p><p>我还协助课题组撰写长视频生成调研报告，整理扩散 Transformer、自回归扩散和分布匹配蒸馏（DMD）加速方案。</p>
       </article></div></section><section class="part" id="sonar" aria-labelledby="sonar-name">
@@ -65,6 +65,6 @@
     <button type="button" data-act="next" aria-label="下一张">&#8250;</button>
     <button type="button" data-act="close" aria-label="关闭" autofocus>×</button></div>
     <img alt=""></dialog>
-    <script type="application/json" id="photo-list">[["../../assets/sydney.webp","悉尼港\n澳大利亚 · 悉尼","悉尼歌剧院与海港大桥前的石明泽"],["../../assets/clock.webp","老文科楼钟楼（墨大钟楼）\n墨尔本大学 · Parkville 主校区","在墨尔本大学 Parkville 主校区仰望老文科楼钟楼"],["../../assets/station.webp","弗林德斯街车站\n澳大利亚 · 墨尔本","墨尔本弗林德斯街车站对面的石明泽"],["../../assets/lawn.webp","维多利亚州立图书馆\n澳大利亚 · 墨尔本","坐在墨尔本维多利亚州立图书馆前的草坪上"],["../../assets/harbour.webp","维多利亚港\n中国 · 香港","傍晚乘渡轮穿过维多利亚港"],["../../assets/evening.webp","N 首尔塔（南山塔）\n韩国 · 首尔","从南山的 N 首尔塔俯瞰首尔夜景"],["../../assets/usj.webp","大阪环球影城（USJ）\n日本 · 大阪","在日本大阪环球影城的地球仪前，双手竖起大拇指"],["../../assets/saigon.webp","第一郡\n越南 · 胡志明市（旧称西贡）","在越南胡志明市第一郡街头俯瞰繁忙路口的自拍"],["../../assets/white-house.webp","白宫\n美国 · 华盛顿特区","小时候在美国华盛顿白宫前的留影"],["../../assets/harvard.webp","哈佛大学\n美国 · 马萨诸塞州剑桥市","小时候在哈佛大学约翰·哈佛雕像旁的留影"]]</script>
+    <script type="application/json" id="photo-list">[["../../assets/sydney.webp","悉尼港\n澳大利亚 · 悉尼","悉尼歌剧院与海港大桥前的石明泽"],["../../assets/clock.webp","老文科楼钟楼（墨大钟楼）\n墨尔本大学 · Parkville 主校区","在墨尔本大学 Parkville 主校区仰望老文科楼钟楼"],["../../assets/station.webp","弗林德斯街车站\n澳大利亚 · 墨尔本","墨尔本弗林德斯街车站对面的石明泽"],["../../assets/lawn.webp","维多利亚州立图书馆\n澳大利亚 · 墨尔本","坐在墨尔本维多利亚州立图书馆前的草坪上"],["../../assets/harbour.webp","维多利亚港\n中国 · 香港","傍晚乘渡轮穿过维多利亚港"],["../../assets/evening.webp","N 首尔塔（南山塔）\n韩国 · 首尔","从南山的 N 首尔塔俯瞰首尔夜景"],["../../assets/usj.webp","大阪环球影城（USJ）\n日本 · 大阪","在日本大阪环球影城的地球仪前，双手竖起大拇指"],["../../assets/saigon.webp","第一郡\n越南 · 胡志明市（旧称西贡）","在越南胡志明市第一郡街头俯瞰繁忙路口的自拍"],["../../assets/tianchi.webp","长白山天池\n中国 · 吉林","在长白山天池边自拍，身后是湖水和覆雪的山脊"],["../../assets/westlake-summer.webp","西湖大学暑研\n中国 · 杭州","暑研期间和两位朋友在西湖大学校园里的合影"],["../../assets/hangzhou-zoo.webp","带国际友人逛杭州动物园\n中国 · 杭州","带国际友人游览杭州动物园时在树下合影"],["../../assets/campus-bass.webp","在大学乐队弹贝斯\n校园演出","在红蓝灯光下，和乐队一起登台演奏白色贝斯"],["../../assets/white-house.webp","白宫\n美国 · 华盛顿特区","小时候在美国华盛顿白宫前的留影"],["../../assets/harvard.webp","哈佛大学\n美国 · 马萨诸塞州剑桥市","小时候在哈佛大学约翰·哈佛雕像旁的留影"]]</script>
 </body>
 </html>
