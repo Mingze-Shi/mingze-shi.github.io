@@ -18,6 +18,11 @@
         a.pathname = a.pathname.slice(0, -10);
       }
     });
+    // Revalidate the bookmarked URL in the background when entering a versioned gallery.
+    const album = document.querySelector('link[rel="canonical"]');
+    if (album && document.body.classList.contains('page-moments') && new URLSearchParams(location.search).has('v')) {
+      fetch(album.href, { mode: 'same-origin', cache: 'no-cache', priority: 'low' }).catch(() => {});
+    }
   }
 
   const viewer = document.querySelector('#viewer');
