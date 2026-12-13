@@ -188,6 +188,7 @@ nav a { color: #333; font-size: .96rem; padding-block: 6px }
 .ph-usj img { object-position: 50% 18% }
 .ph-white-house img { object-position: 55% 50% }
 .ph-harvard img { object-position: 50% 0% }
+.ph-mit img { object-position: center bottom }
 .ph-saigon img { object-position: 50% 55% }
 .ph-westlake-summer img { object-position: 68% 50% }
 .ph-hangzhou-zoo, .ph-campus-bass { aspect-ratio: 4 / 3 }
@@ -213,6 +214,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
 
 /* Small screens */
 @media (max-width: 940px) {
+  .album figure:last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%,460px); justify-self: center }
+  .album .ph-mit { aspect-ratio: 679 / 920 }
   .hero, .contact-layout { gap: 32px }
   .hero h1 { font-size: clamp(2.55rem,5.2vw,3.4rem) }
   .hero { padding-block: 54px }
@@ -268,7 +271,6 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
   .actions, .jump-list { gap: 8px }
   .photo-strip { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .album { gap: 18px 12px; padding-bottom: 54px }
-  .album figure:first-child:nth-last-child(odd) { grid-column: 1 / -1 }
   .album figcaption { font-size: .92rem }
   .contact-layout { padding-bottom: 40px }
   .contact-layout .photo { aspect-ratio: 1.2 }
