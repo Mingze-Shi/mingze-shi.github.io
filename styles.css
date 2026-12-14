@@ -154,8 +154,10 @@ nav a { color: #333; font-size: .96rem; padding-block: 6px }
 .contact-layout h2 { font-size: 2rem }
 .contact-layout h2 span { color: var(--quiet); font-size: 1.4rem; margin-left: 5px }
 .contact-details p { color: var(--quiet); margin: 18px 0 30px; font-size: 1.08rem }
-.contact-details dl > div { display: grid; grid-template-columns: 110px auto; padding-block: 14px; border-top: 1px solid var(--rule); gap: 8px }
-.contact-details dt { font-weight: 740 }
+.contact-details dl > div { display: grid; grid-template-columns: 8.75rem minmax(0,1fr); padding-block: 14px; border-top: 1px solid var(--rule); gap: 8px }
+.contact-details dt { display: flex; align-items: center; align-self: start; gap: .625em; font-weight: 740 }
+.contact-details dt img { flex: none; width: 1.375em; height: 1.375em; object-fit: contain }
+.contact-details dt:not(:has(img)) { padding-inline-start: 2em }
 .contact-details dd { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--rust); font-weight: 660 }
 .wechat-id { color: var(--ink); user-select: all }
 .copy-id { font: inherit; font-size: .9rem; color: var(--rust); border: none; padding: 0; background: none; cursor: pointer }
@@ -228,7 +230,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
   .facts div + div { border-left: 1px solid var(--rule) }
   .facts div:nth-child(odd) { border-right: none }
   .contact-layout { grid-template-columns: .85fr 1.15fr }
-  .contact-details dl > div { grid-template-columns: 94px minmax(0,1fr) }
+  .contact-details dl > div { grid-template-columns: 7.5rem minmax(0,1fr) }
 }
 @media (max-width: 730px) {
   :root { --head: 105px }
@@ -283,6 +285,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
   footer { padding-block: 28px }
 }
 @media (max-width: 520px) {
+  .contact-details dl { font-size: .94rem }
   .profile .actions { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) }
   .profile .actions a { justify-content: center; padding-inline: 4px }
   .hero .actions { gap: 6px }
@@ -306,6 +309,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
   .contact-block a { padding: 8px; font-size: .86rem }
   nav a { font-size: .84rem }
   .contact-details dl > div { grid-template-columns: 1fr; gap: 3px }
+  .contact-details dd { padding-inline-start: 2em }
   .entry.highlight { padding-inline: 12px }
   .album { grid-template-columns: 1fr }
 }
