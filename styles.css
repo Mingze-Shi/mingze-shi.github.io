@@ -47,6 +47,7 @@ nav a { color: #333; font-size: .96rem; padding-block: 6px }
 .overline { margin-bottom: 8px; text-transform: lowercase }
 .headline { padding-block: 70px 38px }
 .headline .overline { color: #73736f; font-size: 1.08rem; margin: 0 }
+.headline .lead { color: var(--quiet); margin-top: 14px; text-wrap: balance }
 .actions, .jump-list { gap: 10px; flex-wrap: wrap; margin-top: 18px }
 .actions a, .contact-block a, .jump-list a {
   font-weight: 730; font-size: .9rem; border: 1px solid var(--rule);
