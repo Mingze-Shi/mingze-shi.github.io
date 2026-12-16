@@ -57,7 +57,24 @@
         if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button !== 0) return;
         event.preventDefault();
         figure.querySelector('#figure-name').textContent = link.dataset.name;
-        figure.querySelector('a').href = link.href;
+        const preview = link.querySelector('video');
+        // Keep the full diagram accessible while the demonstration plays.
+        figure.querySelector('a').href = preview ? preview.poster : link.href;
+        if (preview) {
+          const player = document.createElement('video');
+          player.controls = player.muted = player.loop = player.playsInline = true;
+          player.poster = preview.poster;
+          player.src = link.href;
+          player.setAttribute('aria-label', preview.getAttribute('aria-label'));
+          image.replaceWith(player);
+          figure.addEventListener('close', () => {
+            player.pause();
+            player.replaceWith(image);
+          }, { once: true });
+          figure.showModal();
+          player.play().catch(() => {});
+          return;
+        }
         image.src = link.href;
         image.alt = link.querySelector('img').alt;
         figure.showModal();

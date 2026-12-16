@@ -126,17 +126,18 @@ nav a { color: #333; font-size: .96rem; padding-block: 6px }
 .directions p { color: var(--quiet); margin-top: 10px }
 .head-row { justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 28px }
 .head-row a { white-space: nowrap }
-.diagrams { display: grid; grid-template-columns: repeat(24,minmax(0,1fr)); gap: 34px 24px }
-.diagram-card { display: flex; flex-direction: column; min-width: 0; grid-column: span 14 }
-.diagram-card:nth-child(2) { grid-column: span 10 }
-.diagram-card:nth-child(3) { grid-column: span 15 }
-.diagram-card:nth-child(4) { grid-column: span 9 }
+.diagrams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 24px }
+.diagram-card { min-width: 0 }
 .diagram {
-  flex: 1; display: grid; place-items: center; overflow: hidden; cursor: zoom-in;
-  padding: clamp(8px,1.2vw,16px); border-radius: 10px; border: 1px solid var(--rule); background: #fff;
+  display: block; cursor: zoom-in;
+  padding: clamp(8px,1vw,12px); border-radius: 10px; border: 1px solid var(--rule); background: #fff;
   transition: border-color .18s;
 }
-.diagram img { width: 100%; height: auto }
+.diagram picture { display: block }
+.diagram img, .diagram video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
+  border-radius: 4px; pointer-events: none;
+}
 .diagram:hover, .diagram:focus-visible { border-color: var(--accent) }
 .diagram-card figcaption a { display: flex; align-items: baseline; gap: 6px 15px; justify-content: space-between; padding-top: 10px }
 .diagram-card strong { font-size: 1.13rem; line-height: 1.32 }
@@ -200,7 +201,7 @@ body:has(dialog[open]) { overflow: hidden }
 dialog { padding: 0; border: 0; background: transparent; color: white; width: min(1200px,95vw); max-width: none; max-height: 96dvh; overflow: hidden }
 dialog::backdrop { background: #141414 }
 dialog[open] { display: flex; flex-direction: column; height: 95vh; height: 95dvh }
-dialog img { width: 100%; min-height: 0; flex: 1; object-fit: contain }
+dialog img, dialog video { width: 100%; min-height: 0; flex: 1; object-fit: contain }
 .photo-tools { flex: none }
 .photo-tools { display: grid; grid-template-columns: 46px auto 46px 46px; gap: 6px; align-items: center; margin-bottom: 8px }
 .photo-tools button { cursor: pointer; color: white; font: 300 1.9rem/1 system-ui; border: 0; background: none; height: 46px; border-radius: 50% }
@@ -252,7 +253,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 42px; background: var
   .part { padding-block: 25px 30px; gap: 19px }
   .part-title h2 { font-size: 1.52rem }
   .project-grid, .directions, .hero, .contact-layout { grid-template-columns: 1fr }
-  .diagrams { display: flex; flex-direction: column; gap: 26px }
+  .diagrams { grid-template-columns: minmax(0,1fr); gap: 26px }
   .diagram-card strong { font-size: 1.02rem }
   .diagram-card figcaption span { font-size: .84rem }
   .recent .head-row { gap: 8px; flex-wrap: wrap }
