@@ -7,7 +7,7 @@
   function prepare(video) {
     if (video.hasAttribute('src')) return;
     video.preload = 'auto';
-    video.src = video.closest('.project-film').href;
+    video.src = video.dataset.src;
   }
 
   // Keep even previews just below the fold poster-only until the first scroll.
